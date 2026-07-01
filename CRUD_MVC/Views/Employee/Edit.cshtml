@@ -1,0 +1,68 @@
+﻿@model CRUD_MVC.Models.Employee
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<div>
+    <label>Id</label>
+    <input asp-for="Id" class="form-control" disabled="disabled"/>
+
+    <label>Name</label>
+    <input asp-for="EmployeeName" class="form-control" />
+
+    <label>Birth Year</label>
+    <input asp-for="BirthYear" class="form-control" />
+
+    <label>Age</label>
+    <input asp-for="Age" class="form-control" />
+
+    <label>Email</label>
+    <input asp-for="EmailID" class="form-control" />
+
+    <label>Designation</label>
+    <input asp-for="Designation" class="form-control" />
+
+    <br />
+
+    <button type="button" class="btn btn-success" id="btnUpdateEmployee">Update</button>
+</div>
+
+@section Scripts {
+    <script>
+
+        $(document).ready(function(){
+
+            $("#btnUpdateEmployee").click(function(){
+                debugger;
+                var emp = {
+                    Id : $("#Id").val(),
+                    EmployeeName: $("#EmployeeName").val(),
+                    BirthYear: $("#BirthYear").val(),
+                    Age: $("#Age").val(),
+                    EmailID: $("#EmailID").val(),
+                    Designation: $("#Designation").val()
+                }
+                $.ajax({
+                    url: '/Employee/UpdateEmployee',
+                    type: 'POST',
+                    data: emp,
+                    success:function(result){
+                        debugger;
+                        alert("Sucessfully created");
+                        window.location.href = '/Employee/Index';
+                    },
+                    error:function()
+                    {
+                        alert("Error occurred");
+                    }
+
+                });
+
+            });
+
+        });
+
+    </script>
+}
+
+    
+
